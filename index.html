@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Um convite...</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg:#09070c; --panel:#151019; --red:#a51d35; --red2:#d33b55;
+  --text:#eee7ed; --muted:#a99eaa; --gold:#c9a86a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Inter,system-ui,sans-serif;color:var(--text);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(128,20,45,.18), transparent 35%),
+    radial-gradient(circle at 20% 80%, rgba(87,30,90,.12), transparent 30%),
+    var(--bg);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+.screen{
+  width:100%;height:100%;display:none;position:relative;
+  align-items:center;justify-content:center;padding:24px;
+}
+.screen.active{display:flex}
+.card{
+  width:min(680px,94vw);text-align:center;padding:48px 28px;
+  border:1px solid rgba(201,168,106,.25);border-radius:22px;
+  background:linear-gradient(145deg,rgba(24,17,27,.96),rgba(10,8,13,.94));
+  box-shadow:0 30px 90px rgba(0,0,0,.65), inset 0 0 60px rgba(145,22,52,.05);
+  position:relative;
+}
+.card:before,.card:after{
+  content:"✦";position:absolute;color:var(--gold);opacity:.7;font-size:20px;
+}
+.card:before{top:18px;left:22px}.card:after{bottom:18px;right:22px}
+.ornament{color:var(--gold);font-size:18px;letter-spacing:10px;margin-bottom:22px}
+h1,h2{font-family:Cinzel,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(30px,6vw,52px);margin:0 0 16px}
+h2{font-size:clamp(27px,5vw,44px);margin:0 0 18px}
+p{font-size:16px;color:var(--muted);line-height:1.7;margin:0 auto 28px;max-width:540px}
+.question{font-family:Cinzel,serif;font-size:clamp(22px,4vw,32px);color:#f5eef3;margin-bottom:34px}
+.buttons{display:flex;justify-content:center;gap:18px;min-height:58px;position:relative}
+button{
+  border:0;border-radius:12px;padding:15px 32px;font:600 16px Inter,sans-serif;
+  cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.yes{
+  color:white;background:linear-gradient(135deg,var(--red),#711326);
+  box-shadow:0 8px 28px rgba(165,29,53,.3);min-width:130px;
+}
+.yes:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(211,59,85,.4)}
+.no{
+  color:#ddd;background:#242027;border:1px solid #3b3440;min-width:130px;
+}
+.no:hover{background:#2d2830}
+#noBtn{position:relative}
+.final-icon{font-size:44px;margin-bottom:14px}
+.date{
+  color:var(--gold);font-family:Cinzel,serif;font-size:clamp(28px,5vw,42px);
+  margin:18px 0 10px
+}
+.subtle{font-size:13px;color:#7e7480}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section id="s1" class="screen active">
+  <div class="card fade">
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1>Um convite...</h1>
+    <p>Depois de todo esse entretenimento, fica a pergunta.<br></p>
+    <div class="question">Você aceita sair comigo?</div>
+    <div class="buttons">
+      <button class="yes" onclick="go('s2')">Sim ♡</button>
+      <button class="no runaway" id="noBtn">Não</button>
+    </div>
+  </div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="card fade">
+    <div class="ornament">✦ ✦ ✦</div>
+    <h2>Então só para marcamos...</h2>
+    <div class="question">Tem compromisso sábado?</div>
+    <div class="buttons">
+      <button class="yes" onclick="go('s4')">Sim ♡</button>
+      <button class="no" id="noBtn2" onclick="go('s3')">Não</button>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="screen">
+  <div class="card fade">
+    <div class="final-icon">🖤</div>
+    <h2>Perfeito.</h2>
+    <div class="date">15/08</div>
+    <p>Então você tem um compromisso no dia <strong>15/08</strong>.<br>Considerarei isso oficialmente marcado. ♡</p>
+  </div>
+</section>
+
+<section id="s4" class="screen">
+  <div class="card fade">
+    <div class="final-icon">🖤</div>
+    <h2>Perfeito.</h2>
+    <div class="date">22/08</div>
+    <p>Então está decidido: você tem um compromisso comigo no dia <strong>22/08</strong>.</p>
+    <div class="subtle">Não aceito cancelamentos de última hora. ✦</div>
+  </div>
+</section>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const card=document.getElementById(id).querySelector('.card');
+  if(card){card.classList.remove('fade'); void card.offsetWidth; card.classList.add('fade')}
+}
+
+function makeRunaway(btn){
+  let escaped=false;
+  const move=()=>{
+    if(!document.getElementById(btn.id).closest('.screen').classList.contains('active')) return;
+    const margin=12;
+    const bw=btn.offsetWidth, bh=btn.offsetHeight;
+    const maxX=Math.max(margin, window.innerWidth-bw-margin);
+    const maxY=Math.max(margin, window.innerHeight-bh-margin);
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+    btn.style.position='fixed';
+    btn.style.left=x+'px';
+    btn.style.top=y+'px';
+    btn.style.zIndex='100';
+    btn.style.transition='left .22s ease, top .22s ease, transform .12s';
+    btn.style.transform='rotate('+(Math.random()*12-6)+'deg)';
+    escaped=true;
+  };
+  ['pointerenter','pointerdown','touchstart','mouseover'].forEach(ev=>{
+    btn.addEventListener(ev,e=>{ if(ev==='pointerdown') e.preventDefault(); move(); },{passive:false});
+  });
+  btn.addEventListener('click',e=>{e.preventDefault();move()});
+}
+makeRunaway(document.getElementById('noBtn'));
+
+</script>
+</body>
+</html>
